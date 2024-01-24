@@ -10,8 +10,10 @@ Since SOP turns your application(micro-service, web server, etc...) into the dat
 
 And by using a cool language like Golang, your data mining logic suddenly becomes in full unison with your app. No more impedance mismatch.
 
-Lastly, all the components or ingredients required to create or to support ACID transactions had been done in a very efficient(perhaps "novel") manner using Redis. Example, there is no row locking, but instead, an equivalent locking is achieved by using Redis based algorithm for data set (batch) oriented logical locks.
+All the components or ingredients required to create or to support ACID transactions had been done in a very efficient manner using Redis. Example, there is no row locking, but instead, an equivalent locking is achieved by using Redis based algorithm for batch oriented logical locks.
 
-SOP is able to provide a general purpose, domain "flexible" solution to data management, that will always scale as M-Way Trie became a  commodity(or core feature) of the Objects "container"(SOP calls it "store" but analogous to a table or a set of tables in RDBMS). In one case, it can be your database system for your payroll & inventory, in another case, it can be your AI database storing "vectors" and such, etc...
+SOP is able to provide a general purpose, domain "flexible" solution to data management, that will always scale as M-Way Trie became a commodity(or core feature) of the Objects "container"(SOP calls it "store" but analogous to a table or a set of tables in RDBMS). In one case, it can be your database system for your payroll & inventory, in another case, it can be your AI database storing "vectors" and such, etc...
 
-The SOP, as a framework, is very portable & highly adaptive. In V2, it combines Cassandra & Redis and enhance the solution, adding the cool features listed above. Future versions can integrate with other storage sub-systems and such, or even, have its own storage features, if needed and requested.
+The SOP, as a framework, is very portable & highly adaptive. In V2, it combines Cassandra & Redis and enhance the solution, adding the cool features listed above. It also comes with an "in-memory" version that can be used like a sorted map.
+
+Future versions can integrate with other storage sub-systems and such, or even, have its own storage features, if needed and requested.
