@@ -2,7 +2,7 @@ Welcome to the Sop wiki!
 
 SOP V2 is a Golang code library that provides Scaleable Objects Persistence. It is a general purpose database engine sporting ACID transactions & two phase commit for seamless application integration to 3rd party databases.
 
-Using SOP code library, all you need to do is author your application data definition(structs) and SOP will take care of storage and retrieval. Offering a transaction based API that gives you ACID attributes of a transaction.
+Using SOP, all you need to do is author your application data definition(structs) and SOP will take care of storage and retrieval. Offering a transaction based API that gives you ACID attributes of a transaction.
 
 SOP is able to combine all the best features of Cassandra(so we don't have to reinvent the wheel) & Redis for global caching & add on top of it, ACID transactions & Objects based data management. You no longer need to author tables(& SQL scripts/ORM) in Cassandra, as SOP takes care of Objects persistence & very fast searches(using M-Way Trie B-Tree) to Cassandra. Also you no longer need to write Redis based data caching because SOP has that built-in.
 
