@@ -1,19 +1,64 @@
-Welcome to the Sop wiki!
+# Scalable Objects Persistence (SOP)
 
-SOP V2 is a Golang code library that provides Scaleable Objects Persistence. It is a general purpose database engine sporting ACID transactions & two phase commit for seamless application integration to 3rd party databases.
+**Scalable Objects Persistence (SOP)** is an enterprise-grade, transactional storage engine designed for high-performance data management in Go and Python. It bridges the gap between raw file system speed and database reliability, offering a unified platform for Key-Value, Vector, and AI Model storage.
 
-Using SOP, all you need to do is author your application data definition(structs) and SOP will take care of storage and retrieval. Offering a transaction based API that gives you ACID attributes of a transaction.
+SOP eliminates the "impedance mismatch" between application objects and storage, allowing developers to persist complex data structures directly with full ACID guarantees.
 
-SOP is able to combine all the best features of Cassandra(so we don't have to reinvent the wheel) & Redis for global caching & add on top of it, ACID transactions & Objects based data management. You no longer need to author tables(& SQL scripts/ORM) in Cassandra, as SOP takes care of Objects persistence & very fast searches(using M-Way Trie B-Tree) to Cassandra. Also you no longer need to write Redis based data caching because SOP has that built-in.
+## 🚀 Quick Access
 
-Since SOP turns your application(micro-service, web server, etc...) into the database server itself, we essentially removed the heavy SQL middleware from the setup. Thus, giving your application the raw power of the backend storage engine.
+| Resource | Description |
+| :--- | :--- |
+| **[GitHub Repository](https://github.com/SharedCode/sop)** | Source code, releases, and issue tracking. |
+| **[Go Reference](https://pkg.go.dev/github.com/sharedcode/sop)** | Comprehensive API documentation for Go developers. |
+| **[Python Bindings](https://github.com/SharedCode/sop/tree/master/bindings/python)** | Documentation and examples for `sop4py`. |
 
-And by using a cool language like Golang, your data mining logic suddenly becomes in full unison with your app. No more impedance mismatch.
+---
 
-All the components or ingredients required to create or to support ACID transactions had been done in a very efficient manner using Redis. Example, there is no row locking, but instead, an equivalent locking is achieved by using Redis based algorithm for batch oriented logical locks.
+## 📚 Documentation Center
 
-SOP is able to provide a general purpose, domain "flexible" solution to data management, that will always scale as M-Way Trie became a commodity(or core feature) of the Objects "container"(SOP calls it "store" but analogous to a table or a set of tables in RDBMS). In one case, it can be your database system for your payroll & inventory, in another case, it can be your AI database storing "vectors" and such, etc...
+### Core Architecture
+*   **[Architecture Guide](https://github.com/SharedCode/sop/blob/master/ARCHITECTURE.md)**  
+    Explore the internal design, package structure, and backend storage options (`infs` vs `incfs`).
+*   **[Workflows & Scenarios](https://github.com/SharedCode/sop/blob/master/WORKFLOWS.md)**  
+    Implementation patterns ranging from local standalone development to global-scale enterprise swarms.
+*   **[Swarm Computing](https://github.com/SharedCode/sop/blob/master/SWARM_COMPUTING.md)**  
+    Deep dive into SOP's distributed, masterless architecture for massive parallel processing.
 
-The SOP, as a framework, is very portable & highly adaptive. In V2, it combines Cassandra & Redis and enhance the solution, adding the cool features listed above. It also comes with an "in-memory" version that can be used like a sorted map.
+### Developer Guides
+*   **[Go API Cookbook](https://github.com/SharedCode/sop/blob/master/COOKBOOK.md)**  
+    Practical, copy-pasteable recipes for common implementation scenarios.
+*   **[Python Cookbook](https://github.com/SharedCode/sop/blob/master/bindings/python/COOKBOOK.md)**  
+    Specialized examples for Data Science and AI workflows, including Pandas integration and Vector Search.
+*   **[AI Expert System Tutorial](https://github.com/SharedCode/sop/blob/master/ai/TUTORIAL.md)**  
+    Step-by-step guide to building a privacy-first "Doctor & Nurse" AI agent using SOP's Vector Store.
+*   **[Operational Guide](https://github.com/SharedCode/sop/blob/master/OPERATIONS.md)**  
+    Best practices for cluster deployment, monitoring, and disaster recovery.
 
-Future versions can integrate with other storage sub-systems and such, or even, have its own storage features, if needed and requested.
+---
+
+## 🌟 Key Capabilities
+
+### Unified Storage Engine
+*   **Multi-Model Support**: Manage **Vector Embeddings**, **AI Models**, and **Key-Value** data within a single, cohesive system.
+*   **ACID Compliance**: Full transaction support (Begin, Commit, Rollback) with strict isolation, ensuring data integrity even during failures.
+
+### High-Performance Indexing
+*   **Complex Keys**: Define composite keys (e.g., `Region -> Dept -> ID`) using native structs/dataclasses. SOP handles multi-column sorting and indexing automatically.
+*   **"Ride-on" Metadata**: Embed critical metadata directly in the B-Tree key. This enables high-speed scanning and filtering of millions of records without the I/O penalty of fetching the full value payload.
+*   **Vector Search**: Built-in, transactional k-NN search for RAG (Retrieval-Augmented Generation) and similarity applications.
+
+### Enterprise Ready
+*   **Hybrid Caching**: Integrated Redis-backed L1/L2 caching for sub-millisecond access speeds.
+*   **Multi-Tenancy**: Native isolation support via Cassandra Keyspaces or Directory-based partitioning.
+*   **Flexible Deployment**: Seamlessly switch between **Standalone** (Local/Edge) and **Clustered** (Distributed) modes without changing application code.
+
+---
+
+## 🤝 Community & Support
+
+*   **[Discussions](https://github.com/SharedCode/sop/discussions)**: Engage with the community, ask questions, and share use cases.
+*   **[Issues](https://github.com/SharedCode/sop/issues)**: Report defects or request new features.
+*   **[Contributing](https://github.com/SharedCode/sop/blob/master/CONTRIBUTING.md)**: Guidelines for contributing code and documentation.
+
+---
+*Dedicated to the memory of Luigi Recinto.*
