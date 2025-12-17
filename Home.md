@@ -59,6 +59,3 @@ SOP eliminates the "impedance mismatch" between application objects and storage,
 *   **[Discussions](https://github.com/SharedCode/sop/discussions)**: Engage with the community, ask questions, and share use cases.
 *   **[Issues](https://github.com/SharedCode/sop/issues)**: Report defects or request new features.
 *   **[Contributing](https://github.com/SharedCode/sop/blob/master/CONTRIBUTING.md)**: Guidelines for contributing code and documentation.
-
----
-*Dedicated to the memory of Luigi Recinto.*
